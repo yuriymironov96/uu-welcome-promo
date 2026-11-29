@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//University Ukraine//Open Day//UK
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:20261212-open-day@uu-welcome-promo
+DTSTAMP:20261128T120000Z
+DTSTART:20261212T093000Z
+SUMMARY:День відкритих дверей — Університет
+  «Україна» та коледж «Освіта»
+DESCRIPTION:Знайомство з Фаховим коледжем «Ос
+ віта» та Інститутом інженерії та цифров
+ их технологій. Майстерклас Юрія Міронов
+ а про ШІ для початківців.\nРеєстрація: https
+ ://forms.gle/FAfEENuNFtkQEwNV6\nZoom: https://us05web.zoom.us/j/2854196552
+ ?pwd=mRRvi1UiIocwyCz09T9rfqk6hny2U9.1&omn=88516953008
+LOCATION:Онлайн у Zoom
+URL:https://us05web.zoom.us/j/2854196552?pwd=mRRvi1UiIocwyCz09T9rfqk6hny2U9
+ .1&omn=88516953008
+END:VEVENT
+END:VCALENDAR
