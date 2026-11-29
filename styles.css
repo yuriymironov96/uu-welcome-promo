@@ -170,6 +170,10 @@ img { max-width: 100%; }
 .meeting-card time b { font-size: 4rem; line-height: 1.2; letter-spacing: -.05em; font-weight: 500; margin-top: .75rem; }
 .meeting-card > p { color: #c3d1dc; font-size: .9375rem; margin-bottom: 1.25rem; }
 .calendar-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; font-weight: 600; }
+.join-qr { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.join-qr a { display: grid; justify-items: center; gap: .55rem; font-size: .9375rem; }
+.join-qr img { background: white; padding: 8px; width: 160px; height: 160px; image-rendering: pixelated; }
+.social-links { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; border-top: 1px solid #555; padding-top: 1rem; }
 .site-footer { padding-block: 28px; background: #2b2b2b; color: #f5f5f5; }
 .site-footer > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .875rem; }
 
