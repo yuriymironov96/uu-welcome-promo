@@ -291,3 +291,39 @@ img { max-width: 100%; }
   .hero, .section, .opportunity, .prompt-after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
+
+#robot-game { background: var(--surface); }
+.robot-console, #robot-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.25rem, 4vw, 4rem); }
+.robot-console { padding: clamp(1rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: 18px; background: white; }
+.robot-map { padding: clamp(.75rem, 2vw, 1.5rem); background: var(--ink); color: white; border-radius: 12px; }
+#robot-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.robot-cell { aspect-ratio: 1; display: grid; place-items: center; background: #31495a; border-radius: 4px; position: relative; }
+.robot-crate { background: repeating-linear-gradient(135deg,#6e5942 0 6px,#8b7153 6px 9px); box-shadow: inset 0 0 0 4px #c1a27e; }
+.robot-goal { color: #ffdc8c; font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1; }
+.robot-piece { position: absolute; inset: 18% 20%; display: grid; place-items: center; background: #c4e7ef; border-radius: 24%; border-inline: 4px solid #688fa3; color: #173d51; font: bold clamp(1rem, 3vw, 2rem)/1 system-ui; }
+.robot-legend { display: flex; gap: 1.5rem; margin: .8rem 0 0; font-size: .9rem; }
+.robot-legend span { color: #ffdc8c; }
+.robot-editor h3 { margin-bottom: .6rem; }
+.robot-buttons, #robot-program { display: flex; flex-wrap: wrap; gap: .45rem; }
+.robot-buttons button, #robot-program button { min-height: 44px; }
+#robot-commands button, #robot-program button { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .4rem .65rem; }
+#robot-program { min-height: 56px; list-style: none; margin: 1rem 0 .5rem; padding: .4rem; border: 1px dashed #97aaba; border-radius: 9px; }
+#robot-program:empty::before { content: "Команди з’являться тут"; align-self: center; padding-inline: .4rem; color: var(--muted); }
+#robot-program button[aria-pressed=true], #robot-program button.current { background: var(--brand); color: white; opacity: 1; }
+#robot-status { color: var(--ink); margin-bottom: .8rem; }
+#robot-result { margin-top: 2rem; }
+#robot-result img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; }
+#robot-result a { color: var(--brand); display: inline-block; padding-block: .4rem; }
+@media (max-width: 760px) {
+  .robot-console, #robot-result { grid-template-columns: minmax(0, 1fr); }
+}
+
+.robot-piece { z-index: 1; }
+.robot-piece.robot-collision { outline: 3px solid #ff9678; }
+.robot-cell.robot-impact { box-shadow: inset 0 0 0 4px #ff9678; }
+#robot-program button.failed { background: #973e2c; color: white; opacity: 1; }
+.opportunity[id^="specialty-"]:target {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  background-color: var(--tint);
+}

@@ -14,6 +14,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script src="./script.js" defer></script>
+  <script src="./robot.js" defer></script>
   <title>День відкритих дверей · 12 грудня · Університет «Україна»</title>
 </head>
 <body>
@@ -41,6 +42,7 @@
             <a class="button button-dark" href="https://forms.gle/uHCAQoeLEJTwajJA8" target="_blank" rel="noopener noreferrer">Зареєструватися<span class="sr-only"> — реєстрація у новій вкладці</span></a>
             <a class="button button-outline" href="https://us05web.zoom.us/j/2854196552?pwd=mRRvi1UiIocwyCz09T9rfqk6hny2U9.1&amp;omn=88516953008" target="_blank" rel="noopener noreferrer">Приєднатися в Zoom<span class="sr-only"> — відкриється в новій вкладці</span></a>
           </div>
+          <p class="hero-note" id="robot-link" hidden><a href="#robot-game">Спробувати керувати роботом ↓</a></p>
           <p class="hero-note">Реєструйся за <a href="https://forms.gle/uHCAQoeLEJTwajJA8" target="_blank" rel="noopener noreferrer">формою</a> або приєднайся до <a href="https://us05web.zoom.us/j/2854196552?pwd=mRRvi1UiIocwyCz09T9rfqk6hny2U9.1&amp;omn=88516953008" target="_blank" rel="noopener noreferrer">Zoom</a>.</p>
         </div>
         <div class="hero-art" aria-label="12 грудня — день відкритих дверей та майстерклас про ШІ">
@@ -58,14 +60,52 @@
       <div class="container hero-bottom"><a href="https://coll-osvita.uu.edu.ua/abituriientam/spetsialnosti/" target="_blank" rel="noopener noreferrer">Фаховий коледж «Освіта»</a><a href="https://iict.uu.ua/" target="_blank" rel="noopener noreferrer">Інститут інженерії та цифрових технологій<span class="sr-only"> — сайт у новій вкладці</span></a></div>
     </section>
 
+    <section class="section" id="robot-game" aria-labelledby="robot-title" hidden>
+      <div class="container">
+        <p class="eyebrow">Мінігра · Робототехніка</p>
+        <h2 id="robot-title">Запрограмуй <em>робота</em></h2>
+        <p>Доведи робота до шестірні та підбери її. Стрілка на корпусі показує напрям руху.</p>
+        <div class="robot-console">
+          <div class="robot-map">
+            <div id="robot-board" role="img"></div>
+            <p class="robot-legend">▧ Ящик <span>⚙ Деталь</span></p>
+          </div>
+          <div class="robot-editor">
+            <h3>Твоя програма</h3>
+            <p>Додавай команди по черзі. Робот повертається на місці й рухається на одну клітинку вперед.</p>
+            <div id="robot-commands" class="robot-buttons" aria-label="Команди" role="group"></div>
+            <ol id="robot-program" aria-label="Послідовність команд"></ol>
+            <p id="robot-status" role="status">Обери першу команду.</p>
+            <div class="robot-buttons">
+              <button id="robot-run" class="button button-dark" disabled>▶ Запустити</button>
+              <button id="robot-delete" class="button button-outline" disabled>Видалити крок</button>
+            </div>
+          </div>
+        </div>
+        <div id="robot-result" hidden>
+          <img src="./assets/robot-game.webp" alt="Ілюстрація робота, який тримає шестірню захватом" loading="lazy">
+          <div>
+            <p>Хочеш побачити, як виглядають справжні студентські проєкти? <a href="#practice">Зазирни в розділ про практику.</a></p>
+            <h3>Що тобі цікаво спробувати далі?</h3>
+            <ul>
+              <li><a href="#specialty-f2">Написати програму керування</a></li>
+              <li><a href="#specialty-f3">Навчити робота знаходити маршрут</a></li>
+              <li><a href="#specialty-f7">Під’єднати датчик перешкод</a></li>
+              <li><a href="#specialty-g7">Налаштувати захват маніпулятора</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="discover" aria-labelledby="discover-title">
       <div class="container">
         <p class="eyebrow">ІТ-спеціальності</p>
         <div class="section-heading"><h2 id="discover-title">Що тобі цікаво <em>створювати?</em></h2><p>Один застосунок може об’єднати роботу різних фахівців. Подивись, яка частина цієї роботи тобі ближча.</p></div>
         <div class="opportunity-grid">
-          <article class="opportunity"><span class="topic">F2</span><h3>Інженерія програмного забезпечення</h3><p>Як перетворити ідею на застосунок? Розробники пишуть код, додають нові функції й разом із тестувальниками перевіряють, чи все працює як задумано.</p></article>
-          <article class="opportunity"><span class="topic">F3</span><h3>Комп’ютерні науки</h3><p>Як застосунок знаходить музику, яка тобі подобається? Для цього потрібні алгоритми й аналіз даних. Із такими задачами працюють аналітики даних та інженери машинного навчання.</p></article>
-          <article class="opportunity"><span class="topic">F7</span><h3>Комп’ютерна інженерія</h3><p>Як датчик передає вимірювання на телефон? Інженери вбудованих систем програмують пристрої, а мережеві інженери налагоджують зв’язок між ними.</p></article>
+          <article class="opportunity" id="specialty-f2" tabindex="-1"><span class="topic">F2</span><h3>Інженерія програмного забезпечення</h3><p>Як перетворити ідею на застосунок? Розробники пишуть код, додають нові функції й разом із тестувальниками перевіряють, чи все працює як задумано.</p></article>
+          <article class="opportunity" id="specialty-f3" tabindex="-1"><span class="topic">F3</span><h3>Комп’ютерні науки</h3><p>Як застосунок знаходить музику, яка тобі подобається? Для цього потрібні алгоритми й аналіз даних. Із такими задачами працюють аналітики даних та інженери машинного навчання.</p></article>
+          <article class="opportunity" id="specialty-f7" tabindex="-1"><span class="topic">F7</span><h3>Комп’ютерна інженерія</h3><p>Як датчик передає вимірювання на телефон? Інженери вбудованих систем програмують пристрої, а мережеві інженери налагоджують зв’язок між ними.</p></article>
         </div>
       </div>
     </section>
@@ -75,7 +115,7 @@
         <p class="eyebrow">Інженерні й технологічні спеціальності</p>
         <div class="section-heading"><h2 id="engineering-title">Від лабораторії <em>до виробництва</em></h2><p>Як керувати роботом, перевірити якість продукту чи знайти несправність у транспорті? Кожне з цих завдань має свій фах.</p></div>
         <div class="opportunity-grid">
-          <article class="opportunity"><span class="topic">G7</span><h3>Автоматизація, комп’ютерно-інтегровані технології та робототехніка</h3><p>Як конвеєр розпізнає деталь і вчасно зупиняється? Інженери з автоматизації поєднують датчики, контролери та програми, що керують обладнанням.</p></article>
+          <article class="opportunity" id="specialty-g7" tabindex="-1"><span class="topic">G7</span><h3>Автоматизація, комп’ютерно-інтегровані технології та робототехніка</h3><p>Як конвеєр розпізнає деталь і вчасно зупиняється? Інженери з автоматизації поєднують датчики, контролери та програми, що керують обладнанням.</p></article>
           <article class="opportunity"><span class="topic">G1</span><h3>Хімічні технології та інженерія</h3><p>Як перенести дослід із пробірки на виробництво? Хіміки-технологи добирають сировину, розраховують умови процесу й перевіряють властивості отриманого матеріалу.</p></article>
           <article class="opportunity"><span class="topic">G3</span><h3>Електрична інженерія</h3><p>На програмі «Електричний транспорт» у центрі уваги — електропривод і живлення. Інженери цього напряму з’ясовують, як енергія від мережі чи батареї приводить транспорт у рух.</p></article>
           <article class="opportunity"><span class="topic">G13</span><h3>Харчові технології</h3><p>Чому дві партії одного продукту мають різну текстуру? Харчові технологи працюють із рецептурою, температурою обробки та контролем якості.</p></article>
