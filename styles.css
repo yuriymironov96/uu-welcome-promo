@@ -262,6 +262,11 @@ img { max-width: 100%; }
   .meeting-card > p { margin-top: 1.2rem; }
   .site-footer > div { display: grid; }
 }
+@media (max-width: 600px) {
+  .join-qr { display: grid; gap: 1rem; }
+  .join-qr a { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 1rem; }
+  .join-qr img { width: 120px; height: 120px; padding: 4px; }
+}
 @media (max-width: 380px) {
   .container { width: calc(100% - 32px); }
   .site-header { padding-inline: 16px; grid-template-columns: 1fr; }
